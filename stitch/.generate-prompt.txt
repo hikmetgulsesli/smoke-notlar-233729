@@ -1,0 +1,289 @@
+# smoke-notlar-233729 — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+
+**smoke-notlar**, kullanıcıların hızlıca not kartları oluşturmasını, düzenlemesini ve takip etmesini sağlayan minimalist bir web uygulamasıdır. "Düşünceyi bekletmeden yakala" felsefesiyle tasarlanmıştır — giriş engeli yok, kurulum gerektirmez, tarayıcıda anında çalışır.
+
+Hedef kitle: bireysel kullanıcılar, öğrenciler, freelancerlar ve küçük ekipler. Türkçe arayüz ile yerel deneyim sunar. Tüm veriler tarayıcıda localStorage ile kalıcıdır; sunucu gerektirmez.
+
+---
+
+## 2. Hedefler
+
+- **Hızlı not ekleme:** Kullanıcı başlık + içerik girip tek tıkla not oluşturabilir.
+- **Tamamlama takibi:** Notlar "tamamlandı" olarak işaretlenebilir ve filtrelenebilir.
+- **Kolay silme:** Her not kartında sil butonu; onay modalı ile yanlış silme önlenir.
+- **localStorage kalıcılığı:** Sayfa yenilense bile tüm notlar korunur.
+- **Responsive tasarım:** Mobil (320px) ile masaüstü (1920px) arasında kusursuz görünüm.
+- **Erişilebilir UI:** Klavye navigasyonu, ARIA etiketleri, WCAG 2.1 AA uyumlu.
+
+---
+
+## 3. Tech Stack Detayı
+
+| Katman      | Teknoloji            |
+|-------------|----------------------|
+| Framework   | React 18.3.x         |
+| Build       | Vite 5.x             |
+| Dil         | TypeScript 5.x       |
+| Styling     | CSS Modules          |
+| State       | useState + useReducer (React yerleşik) |
+| Storage     | localStorage API     |
+| Routing     | Yok (tek sayfa SPA)  |
+| Icons       | Lucide React         |
+| ID Oluşturma| crypto.randomUUID()  |
+
+Ek bağımlılık yok. Sıfır runtime bağımlılığı — sadece React + Vite + TypeScript.
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Not Ekleme
+- **Zorunlu alan:** Başlık (en az 1 karakter)
+- **Opsiyonel alan:** İçerik (textarea, boş bırakılabilir)
+- **Başarı davranışı:** Not listeye eklenir, input temizlenir, focus başlığa döner
+- **Hata durumu:** Başlık boş ise "Lütfen bir başlık girin" uyarısı altında gösterilir (kırmızı, input altında)
+- **Timestamp:** Her nota oluşturma zamanı otomatik eklenir
+
+### 4.2 Not Listeleme
+- **Sıralama:** En yeni en üstte (createdAt DESC)
+- **Boş durum:** "Henüz notunuz yok. Yukarıdan yeni bir not ekleyin!" mesajı ve illüstrasyon
+- **Filtre:** Tümü / Aktif / Tamamlandı olarak filtreleme
+- **Filtre default:** "Tümü"
+
+### 4.3 Not Düzenleme
+- **Tetikleme:** Not kartındaki başlık/inhalt çift tıklama
+- **Inline düzenleme:** Kart içinde input/textarea açılır
+- **Kaydet:** Enter veya "Kaydet" butonu
+- **İptal:** Escape veya "İptal" butonu
+- **Hata:** Başlık boşsa düzenleme iptal edilir, uyarı gösterilir
+
+### 4.4 Tamamlandı İşaretleme
+- **Toggle:** Her not kartında onay kutusu / çember
+- **Görsel:** Tamamlanan notlarda başlık üstü çizili, opaklık azalır (0.6)
+- **Animation:** 200ms ease transition
+
+### 4.5 Not Silme
+- **Tetikleme:** Her not kartında "Sil" butonu (sağ üst)
+- **Onay modalı:** "Bu notu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
+- **Sil butonları:** "Sil" (kırmızı, danger), "İptal" (gri)
+- **Onay sonrası:** Modal kapanır, not listeden kaldırılır, localStorage güncellenir
+
+### 4.6 Filtreleme
+- **Sekmeler:** "Tümü" | "Aktif" | "Tamamlandı"
+- **Aktif sekme:** Altı çizili, koyu renk
+- **Sonuç sayısı:** Her filtrede kaç not olduğu badge olarak gösterilir (örn. "Aktif (3)")
+
+---
+
+## 5. Veri Modeli
+
+### Note Entity
+```typescript
+interface Note {
+  id: string;           // crypto.randomUUID()
+  title: string;        // Zorunlu, min 1 char
+  content: string;      // Opsiyonel, boş string olabilir
+  completed: boolean;   // Default: false
+  createdAt: string;    // ISO 8601 timestamp
+  updatedAt: string;    // ISO 8601 timestamp (her güncellemede yenisi)
+}
+```
+
+### localStorage Schema
+- **Key:** `smoke_notlar_notes`
+- **Value:** JSON array of Note objects (`Note[]`)
+- **Read:** `JSON.parse(localStorage.getItem('smoke_notlar_notes') || '[]')`
+- **Write:** `localStorage.setItem('smoke_notlar_notes', JSON.stringify(notes))`
+
+---
+
+## 6. UI/UX Gereksinimler
+
+### 6.1 Design System
+
+**Aesthetic:** Minimal — beyaz alan, sakin renkler, bilgi öncelikli.
+
+**Renk Paleti:**
+| Rol        | Hex       | Kullanım                          |
+|------------|-----------|----------------------------------|
+| Primary    | #4F46E5   | Ana butonlar, aktif sekme        |
+| Secondary  | #6366F1   | Hover state, vurgular             |
+| Background | #F8FAFC   | Sayfa arka planı                  |
+| Surface    | #FFFFFF   | Kart, modal arka plan            |
+| Text       | #1E293B   | Ana metin                         |
+| Text Muted | #64748B   | Placeholder, alt açıklama        |
+| Border     | #E2E8F0   | Kart kenarlık, ayırıcılar        |
+| Success    | #10B981   | Tamamlandı işareti                |
+| Error      | #EF4444   | Hata mesajları, silme butonu      |
+| Warning    | #F59E0B   | Onay modalı arka plan             |
+
+**Tipografi:**
+| Rol        | Font                      | Ağırlık   | Boyut   |
+|------------|---------------------------|-----------|---------|
+| Heading H1 | Inter                     | 700       | 24px    |
+| Heading H2 | Inter                     | 600       | 18px    |
+| Body       | DM Sans                   | 400       | 15px    |
+| Small      | DM Sans                   | 400       | 13px    |
+| Button     | Inter                     | 500       | 14px    |
+
+**Icon Library:** Lucide React — icon bileşenleri SVG tabanlı, boyut 16-20px.
+
+### 6.2 Spacing Scale
+| Token | Değer |
+|-------|-------|
+| xs    | 4px   |
+| sm    | 8px   |
+| md    | 16px  |
+| lg    | 24px  |
+| xl    | 32px  |
+| 2xl   | 48px  |
+
+### 6.3 Border & Shadow
+- **Border radius (kart):** 12px
+- **Border radius (buton):** 8px
+- **Border radius (input):** 8px
+- **Box shadow (kart):** `0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)`
+- **Box shadow (modal overlay):** `0 4px 20px rgba(0,0,0,0.15)`
+- **Box shadow (hover kart):** `0 4px 12px rgba(0,0,0,0.1)`
+
+### 6.4 Component Patterns
+
+**NoteCard:**
+- Beyaz zemin, 12px radius, hafif gölge
+- Sol üst: onay çemberi (tamamlanma toggle)
+- Sol: başlık (bold) + içerik (muted, 2 satır max)
+- Sağ üst: sil butonu (icon, hover'da kırmızı)
+- Tamamlanmış: başlık line-through, opaklık 0.6
+
+**AddNoteForm:**
+- Başlık input: tam genişlik, placeholder "Başlık..."
+- İçerik textarea: tam genişlik, 3 satır height, placeholder "Not içeriği (opsiyonel)..."
+- "Ekle" butonu: primary, sağa hizalı
+- Boş başlık hata: kırmızı metin, input altında
+
+**FilterTabs:**
+- Yatay sekme listesi
+- Aktif: primary renk + alt çizgi
+- Badge: sekme içinde sonuç sayısı
+
+**DeleteConfirmModal:**
+- Overlay: siyah %50 opak
+- Modal: beyaz, 12px radius, max-width 400px
+- Başlık: "Notu Sil"
+- Mesaj: gri metin
+- Butonlar: "İptal" (gray ghost) + "Sil" (red solid)
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- First Contentful Paint (FCP) < 1.0 saniye
+- Largest Contentful Paint (LCP) < 2.5 saniye
+- Bundle size (gzip): hedef < 150KB
+- React render: memo + useCallback ile gereksiz re-render önle
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm interactive elementler: `tabindex`, `onKeyDown` ile klavye erişimi
+- Focus state: `outline: 2px solid #4F46E5; outline-offset: 2px` tüm buton/input/checkbox'ta
+- ARIA: `aria-label` silme butonunda, `aria-checked` onay kutularında
+- Contrast: Text (#1E293B) on Background (#F8FAFC) = 11.6:1 ✓
+- Touch target: minimum 44x44px tüm butonlarda
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- localStorage: tüm modern tarayıcılarda mevcut
+
+### 7.4 Responsive Breakpoints
+| Cihaz      | Aralık       | Düzen                     |
+|------------|--------------|---------------------------|
+| Mobil      | 320px–639px  | Tek sütun, kompakt kart    |
+| Tablet     | 640px–1023px | 2 sütun kart grid         |
+| Desktop    | 1024px+      | 3 sütun kart grid, max 1200px container |
+
+---
+
+## 8. Proje Yapısı
+
+```
+smoke-notlar-233729/
+├── src/
+│   ├── components/
+│   │   ├── AddNoteForm.tsx
+│   │   ├── AddNoteForm.module.css
+│   │   ├── NoteCard.tsx
+│   │   ├── NoteCard.module.css
+│   │   ├── FilterTabs.tsx
+│   │   ├── FilterTabs.module.css
+│   │   ├── DeleteConfirmModal.tsx
+│   │   ├── DeleteConfirmModal.module.css
+│   │   └── EmptyState.tsx
+│   │   └── EmptyState.module.css
+│   ├── screens/
+│   │   └── NotesScreen.tsx
+│   │   └── NotesScreen.module.css
+│   ├── hooks/
+│   │   └── useNotes.ts
+│   ├── utils/
+│   │   └── storage.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx
+│   ├── App.module.css
+│   ├── main.tsx
+│   └── index.css (global reset + CSS variables)
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+## 9. Window State (Testing / Dogfood)
+
+```typescript
+window.app = {
+  state: 'idle' | 'loading' | 'error',
+  notes: Note[],
+  filter: 'all' | 'active' | 'completed',
+  debug: {
+    localStorageKey: 'smoke_notlar_notes',
+    version: '1.0.0',
+    platform: 'web'
+  }
+}
+```
+
+---
+
+## 10. Ekranlar
+
+| #  | Ekran Adı               | Tür          | Açıklama                                                            |
+|----|-------------------------|--------------|---------------------------------------------------------------------|
+| 1  | Ana Not Ekranı          | main         | Not listesi, filtre sekmeleri, ekleme formu — tek sayfa uygulama   |
+| 2  | Not Kartı (Normal)      | component    | Başlık, içerik, onay kutusu, silme butonu — varsayılan görünüm    |
+| 3  | Not Kartı (Düzenleme)   | component    | Inline düzenleme modu — başlık/input + içerik/textarea + Kaydet/İptal |
+| 4  | Not Kartı (Tamamlandı)  | component    | Üstü çizili başlık, düşük opaklık, onay kutusu işaretli           |
+| 5  | Boş Durum               | component    | "Henüz notunuz yok" mesajı + ikon — hiç not olmadığında gösterilir |
+| 6  | Silme Onay Modalı       | modal        | "Bu notu silmek istediğinizden emin misiniz?" + İptal/Sil butonları |
+| 7  | Form Validasyon Hatası  | inline-error | "Lütfen bir başlık girin" — ekleme formunda başlık boşken          |
+
+**Ekran sayısı (Ekranlar tablosu):** 7
+
+---
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>smoke-notlar - Boş Durum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#fbf7ff",
+                        "secondary-dim": "#525166",
+                        "outline-variant": "#acb3b7",
+                        "on-error": "#fff7f7",
+                        "inverse-surface": "#0b0f10",
+                        "surface-container-highest": "#dce4e8",
+                        "on-secondary-container": "#515064",
+                        "on-tertiary-fixed": "#513254",
+                        "tertiary-dim": "#68486b",
+                        "secondary-fixed": "#e3e0f9",
+                        "primary-fixed-dim": "#5a52f0",
+                        "tertiary-container": "#fdd2fd",
+                        "surface-container": "#eaeff2",
+                        "on-error-container": "#6e0523",
+                        "surface-bright": "#f7f9fb",
+                        "error-dim": "#6b0221",
+                        "on-secondary-fixed": "#3e3d51",
+                        "on-tertiary": "#fff7fa",
+                        "on-primary-fixed-variant": "#edeaff",
+                        "background": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#fdd2fd",
+                        "on-primary-container": "#000000",
+                        "on-background": "#2c3437",
+                        "surface-container-high": "#e3e9ed",
+                        "inverse-primary": "#8582ff",
+                        "surface-variant": "#dce4e8",
+                        "secondary-container": "#e3e0f9",
+                        "inverse-on-surface": "#9a9d9f",
+                        "primary-dim": "#4135d8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#6760fd",
+                        "on-surface": "#2c3437",
+                        "on-tertiary-container": "#654568",
+                        "error-container": "#f97386",
+                        "surface-tint": "#4e45e4",
+                        "on-secondary": "#fbf7ff",
+                        "on-surface-variant": "#596064",
+                        "on-secondary-fixed-variant": "#5b596e",
+                        "on-tertiary-fixed-variant": "#704e72",
+                        "outline": "#747c80",
+                        "error": "#a8364b",
+                        "tertiary-fixed-dim": "#eec4ef",
+                        "tertiary": "#755478",
+                        "secondary": "#5e5d72",
+                        "primary": "#4e45e4",
+                        "primary-container": "#6760fd",
+                        "surface-dim": "#d4dbdf",
+                        "surface-container-low": "#f0f4f7",
+                        "secondary-fixed-dim": "#d5d2eb",
+                        "on-primary-fixed": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar (Web & Mobile Header) -->
+<header class="docked full-width top-0 sticky z-50 bg-[#f7f9fb]/80 backdrop-blur-xl shadow-[0_8px_24px_rgba(44,52,55,0.06)]">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="text-2xl font-bold text-[#2c3437] tracking-tighter font-headline">smoke-notlar</div>
+<div class="flex items-center gap-2">
+<!-- Search Icon (Visible mainly on Web as per mobile nav rules, but keeping for aesthetics if needed) -->
+<button class="p-2 text-[#2c3437]/60 hover:bg-[#f0f4f7] transition-colors rounded-full scale-95 active:scale-90 transition-transform hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</button>
+<!-- Trailing Actions -->
+<button class="p-2 text-[#2c3437]/60 hover:bg-[#f0f4f7] transition-colors rounded-full scale-95 active:scale-90 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-[#2c3437]/60 hover:bg-[#f0f4f7] transition-colors rounded-full scale-95 active:scale-90 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas: Ethereal Archive Empty State -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 py-24 pb-32 md:pb-24 max-w-4xl mx-auto w-full">
+<!-- Intentional Asymmetry & Layering for Empty State Icon -->
+<div class="relative w-48 h-48 mb-12 flex items-center justify-center group">
+<!-- Ambient Glow -->
+<div class="absolute inset-0 bg-surface-container-low rounded-full opacity-60 blur-2xl transform group-hover:scale-105 transition-transform duration-700"></div>
+<!-- Layer 1: Soft structural backing -->
+<div class="absolute w-32 h-32 bg-surface-container-low rounded-full -translate-x-4 translate-y-4"></div>
+<!-- Layer 2: Main crisp card floating (Ghost Border applied) -->
+<div class="relative bg-surface-container-lowest w-28 h-28 rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(44,52,55,0.06)] border border-outline-variant/15 z-10">
+<span class="material-symbols-outlined text-5xl text-outline opacity-80" style="font-variation-settings: 'wght' 200;">
+                    note_stack
+                </span>
+</div>
+</div>
+<!-- Editorial Typography -->
+<div class="text-center space-y-4 max-w-lg">
+<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-on-surface">
+                Henüz notunuz yok.
+            </h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed">
+                Yukarıdan yeni bir not ekleyin!
+            </p>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#f7f9fb]/90 backdrop-blur-2xl z-50 rounded-t-2xl shadow-[0_-4px_20px_rgba(44,52,55,0.04)]">
+<!-- Active Tab: Notes -->
+<button class="flex flex-col items-center justify-center bg-indigo-50 text-[#4F46E5] rounded-xl px-4 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest">Notes</span>
+</button>
+<!-- Inactive Tab: Search -->
+<button class="flex flex-col items-center justify-center text-[#2c3437]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest">Search</span>
+</button>
+<!-- Inactive Tab: Archive -->
+<button class="flex flex-col items-center justify-center text-[#2c3437]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined mb-1">inventory_2</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest">Archive</span>
+</button>
+<!-- Inactive Tab: Profile -->
+<button class="flex flex-col items-center justify-center text-[#2c3437]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest">Profile</span>
+</button>
+</nav>
+</body></html>

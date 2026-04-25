@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>smoke-notlar</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#fbf7ff",
+                    "secondary-dim": "#525166",
+                    "outline-variant": "#acb3b7",
+                    "on-error": "#fff7f7",
+                    "inverse-surface": "#0b0f10",
+                    "surface-container-highest": "#dce4e8",
+                    "on-secondary-container": "#515064",
+                    "on-tertiary-fixed": "#513254",
+                    "tertiary-dim": "#68486b",
+                    "secondary-fixed": "#e3e0f9",
+                    "primary-fixed-dim": "#5a52f0",
+                    "tertiary-container": "#fdd2fd",
+                    "surface-container": "#eaeff2",
+                    "on-error-container": "#6e0523",
+                    "surface-bright": "#f7f9fb",
+                    "error-dim": "#6b0221",
+                    "on-secondary-fixed": "#3e3d51",
+                    "on-tertiary": "#fff7fa",
+                    "on-primary-fixed-variant": "#edeaff",
+                    "background": "#f7f9fb",
+                    "surface": "#f7f9fb",
+                    "tertiary-fixed": "#fdd2fd",
+                    "on-primary-container": "#000000",
+                    "on-background": "#2c3437",
+                    "surface-container-high": "#e3e9ed",
+                    "inverse-primary": "#8582ff",
+                    "surface-variant": "#dce4e8",
+                    "secondary-container": "#e3e0f9",
+                    "inverse-on-surface": "#9a9d9f",
+                    "primary-dim": "#4135d8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#6760fd",
+                    "on-surface": "#2c3437",
+                    "on-tertiary-container": "#654568",
+                    "error-container": "#f97386",
+                    "surface-tint": "#4e45e4",
+                    "on-secondary": "#fbf7ff",
+                    "on-surface-variant": "#596064",
+                    "on-secondary-fixed-variant": "#5b596e",
+                    "on-tertiary-fixed-variant": "#704e72",
+                    "outline": "#747c80",
+                    "error": "#a8364b",
+                    "tertiary-fixed-dim": "#eec4ef",
+                    "tertiary": "#755478",
+                    "secondary": "#5e5d72",
+                    "primary": "#4e45e4",
+                    "primary-container": "#6760fd",
+                    "surface-dim": "#d4dbdf",
+                    "surface-container-low": "#f0f4f7",
+                    "secondary-fixed-dim": "#d5d2eb",
+                    "on-primary-fixed": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "md": "0.75rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Manrope", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-[#f7f9fb]/80 dark:bg-[#1a1c1e]/80 backdrop-blur-xl bg-[#f0f4f7] dark:bg-[#2c3437] shadow-[0_8px_24px_rgba(44,52,55,0.06)] hidden md:block">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="text-2xl font-bold text-[#2c3437] dark:text-[#e1e2e5] tracking-tighter font-['Inter']">
+                smoke-notlar
+            </div>
+<!-- Trailing Icons -->
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full hover:bg-[#f0f4f7] dark:hover:bg-[#3d474a] transition-colors scale-95 active:scale-90 transition-transform text-[#2c3437]/60">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#f0f4f7] dark:hover:bg-[#3d474a] transition-colors scale-95 active:scale-90 transition-transform text-[#2c3437]/60">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-5xl mx-auto px-6 pt-12 pb-32 md:pb-24">
+<!-- Add Note Form Area -->
+<section class="bg-surface-container-low rounded-xl p-8 mb-16">
+<h2 class="font-display text-2xl tracking-tight text-on-surface mb-6">Yeni Not</h2>
+<form class="space-y-6">
+<div>
+<input class="w-full bg-surface-container-highest border-0 rounded p-4 font-headline text-lg text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all shadow-none" placeholder="Başlık" type="text"/>
+</div>
+<div>
+<textarea class="w-full bg-surface-container-highest border-0 rounded p-4 font-body text-base text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all shadow-none resize-none" placeholder="Ne düşünüyorsun?" rows="4"></textarea>
+</div>
+<div class="flex justify-end">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-3 rounded font-label font-medium tracking-wide shadow-[0_8px_24px_rgba(78,69,228,0.15)] hover:shadow-[0_8px_24px_rgba(78,69,228,0.25)] transition-shadow" type="button">
+                        Ekle
+                    </button>
+</div>
+</form>
+</section>
+<!-- Filters -->
+<div class="flex items-center gap-4 mb-10 overflow-x-auto pb-2 scrollbar-hide">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-sm whitespace-nowrap">
+                Tümü
+            </button>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-full font-label text-sm whitespace-nowrap hover:bg-secondary-fixed transition-colors">
+                Aktif
+            </button>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-full font-label text-sm whitespace-nowrap hover:bg-secondary-fixed transition-colors">
+                Tamamlandı
+            </button>
+</div>
+<!-- Notes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Active -->
+<article class="bg-surface-container-lowest rounded-md p-8 flex flex-col min-h-[240px] shadow-[0_4px_24px_rgba(44,52,55,0.02)] transition-transform hover:-translate-y-1">
+<h3 class="font-headline text-xl text-on-surface mb-4">Tasarım Sistemi Toplantısı</h3>
+<p class="font-body text-on-surface-variant leading-relaxed flex-grow">
+                    Ethereal Archive konsepti üzerine konuşulacak. Asimetri ve boşluk kullanımı kritik. Renk paletindeki geçişler gözden geçirilecek.
+                </p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-sm text-on-surface-variant/70 font-label">Bugün, 14:30</span>
+<button class="text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Completed -->
+<article class="bg-surface-container-lowest rounded-md p-8 flex flex-col min-h-[240px] opacity-75 shadow-[0_4px_24px_rgba(44,52,55,0.02)] transition-transform hover:-translate-y-1">
+<h3 class="font-headline text-xl text-on-surface-variant mb-4 line-through decoration-outline-variant/50">Market Alışverişi</h3>
+<p class="font-body text-on-surface-variant leading-relaxed flex-grow line-through decoration-outline-variant/30">
+                    Süt, yulaf, taze kahve çekirdeği (Kenya veya Etiyopya), badem ezmesi.
+                </p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-sm text-on-surface-variant/70 font-label">Dün</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</article>
+<!-- Card 3: Active (Short) -->
+<article class="bg-surface-container-lowest rounded-md p-8 flex flex-col min-h-[240px] shadow-[0_4px_24px_rgba(44,52,55,0.02)] transition-transform hover:-translate-y-1">
+<h3 class="font-headline text-xl text-on-surface mb-4">Okunacaklar</h3>
+<p class="font-body text-on-surface-variant leading-relaxed flex-grow">
+                    - "The Design of Everyday Things" - Don Norman<br/>
+                    - "Grid Systems" - Josef Müller-Brockmann
+                </p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-sm text-on-surface-variant/70 font-label">2 gün önce</span>
+<button class="text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Active -->
+<article class="bg-surface-container-lowest rounded-md p-8 flex flex-col min-h-[240px] shadow-[0_4px_24px_rgba(44,52,55,0.02)] transition-transform hover:-translate-y-1">
+<h3 class="font-headline text-xl text-on-surface mb-4">Kod Refactoring</h3>
+<p class="font-body text-on-surface-variant leading-relaxed flex-grow">
+                    Ana bileşenlerin state yönetimini gözden geçir. Gereksiz re-render'ları engellemek için memoization kullan.
+                </p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-sm text-on-surface-variant/70 font-label">3 gün önce</span>
+<button class="text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-2xl bg-[#f7f9fb]/90 dark:bg-[#1a1c1e]/90 backdrop-blur-2xl bg-[#f0f4f7] dark:bg-[#2c3437] shadow-[0_-4px_20px_rgba(44,52,55,0.04)]">
+<!-- Active Tab: Notes -->
+<div class="flex flex-col items-center justify-center bg-indigo-50 dark:bg-indigo-950/30 text-[#4F46E5] rounded-xl px-4 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Notes</span>
+</div>
+<!-- Inactive Tabs -->
+<div class="flex flex-col items-center justify-center text-[#2c3437]/50 dark:text-[#e1e2e5]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#2c3437]/50 dark:text-[#e1e2e5]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Archive</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#2c3437]/50 dark:text-[#e1e2e5]/50 hover:text-[#4F46E5] transition-all active:scale-90 transition-transform duration-200 px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+</body></html>
